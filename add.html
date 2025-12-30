@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> ViretaLabApp || Add Hematology Report </title>
+        <link rel="stylesheet" href="fa/css/all.min.css">
+        <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="jqui/jquery-ui.min.css">
+
+        <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="jq3.min.js"></script> 
+        <script src="jqui/jquery-ui.min.js"></script> 
+        <script src="fa/js/all.min.js"></script>
+
+        <style>
+            body {
+                background-color: #f4f6f9;
+                font-family: 'Arial', sans-serif;
+            }
+
+            .navbar {
+                margin-bottom: 20px;
+            }
+
+            .navbar-nav .nav-link {
+                font-size: 1.2rem;
+                margin-right: 20px;
+            }
+
+            .navbar-nav .nav-link i {
+                margin-right: 8px;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 30px;
+            }
+
+            .card {
+                border: none;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                border-radius: 10px;
+                padding: 20px;
+                background-color: #fff;
+            }
+
+            .card-header {
+                background-color: #0072ff;
+                color: white;
+                font-size: 1.5rem;
+                text-align: center;
+                border-radius: 10px 10px 0 0;
+                padding: 15px;
+            }
+
+            .form-label {
+                font-weight: 600;
+                color: #333;
+            }
+
+            .form-control {
+                border-radius: 8px;
+                padding: 12px;
+                font-size: 1rem;
+                border: 1px solid #ddd;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .form-control:focus {
+                border-color: #0072ff;
+                box-shadow: 0 0 5px rgba(0, 114, 255, 0.5);
+            }
+
+            .btn-primary {
+                background-color: #0072ff;
+                border-color: #0072ff;
+                font-size: 1.1rem;
+                padding: 10px;
+                width: 100%;
+                border-radius: 8px;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+                transform: translateY(-2px);
+            }
+
+            .card-footer {
+                text-align: center;
+                padding: 15px;
+                background-color: #f8f9fa;
+                border-radius: 0 0 10px 10px;
+            }
+
+            .card-footer small {
+                color: #6c757d;
+            }
+
+            .form-section {
+                margin-bottom: 20px;
+            }
+
+            .form-section:last-child {
+                margin-bottom: 0;
+            }
+
+            .container .row {
+                margin-top: 20px;
+            }
+
+            /* Hover Effects */
+            .nav-item:hover {
+                background-color: #f1f1f1;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #0072ff;
+                margin-bottom: 15px;
+                border-bottom: 2px solid #0072ff;
+                padding-bottom: 5px;
+            }
+                
+            /* Custom danger color for hr tag */
+            hr.danger {
+                border: 0;
+                height: 4px;
+                background-color: #60010b; /* Bootstrap Danger Color */
+                margin: 30px 0;
+            }
+
+
+        </style>
+
+        
+    </head>
+    <body>
+
+        <!-- Navbar with menu and icons -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="dashboard.html">Dashboard</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add.html">
+                                <i class="fas fa-plus-circle"></i> Add
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view.html">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-sign-out-alt"></i> LogOut
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+        
+
+
+
+    <!-- Add Hematology Report Form -->
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                Add New Hematology Report
+            </div>
+            <form id="hematology-form"> 
+
+                <div class="form-section d-flex row ">
+                    <div class="form-section col-md-6 ">
+                        <label for="patient_name" class="form-label">Patient ID</label>
+                        <input type="text" class="form-control" id="patient_idd" placeholder="Enter patient ID" required>
+                    </div>
+                    <div class="form-section col-md-6 ">
+                        <label for="patient_name" class="form-label">Patient Name</label>
+                        <input type="text" class="form-control" id="patient_name" placeholder="Enter patient name" required>
+                    </div>
+                </div>
+
+                <div class="form-section d-flex row ">
+                    <div class="form-section col-md-6 ">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" placeholder="Enter patient age" required>
+                    </div>
+                    <div class="form-section col-md-6 ">
+                        <label for="sex" class="form-label">Sex</label>
+                        <select class="form-control" id="sex" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-section d-flex row ">
+                    <div class="form-section col-md-6 ">
+                        <label for="referred_by" class="form-label">Referred By</label>
+                        <input type="text" class="form-control" id="referred_by" placeholder="Enter referring doctor" required>
+                    </div>
+                    <div class="form-section col-md-6 ">
+                        <label for="specimen" class="form-label">Specimen</label>
+                        <input type="text" class="form-control" id="specimen" placeholder="Enter specimen type" required>
+                    </div>
+                </div>
+                <div class="form-section d-flex row ">
+                    <div class="form-section col-md-6 ">
+                        <label for="test_date" class="form-label">Test Date</label>
+                        <input type="text" readonly class="form-control" id="test_date" required>
+                    </div>
+                    <div class="form-section col-md-6 ">
+                        <label for="reporting_date" class="form-label">Reporting Date</label>
+                        <input type="text" readonly class="form-control" id="reporting_date" required>
+                    </div>
+                </div>
+
+                <!-- Hematology specific fields -->
+                <h5 class="section-title text-center ">Hematology Report Details</h5>
+
+                <div class="form-section row">
+                    <div class="form-section col-md-4 ">
+                        <label for="hemoglobin" class="form-label">Hemoglobin</label>
+                        <input type="text" step="0.1" class="form-control" id="hemoglobin" onkeyup="validateFloat(this)" placeholder="Enter hemoglobin level" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="esr" class="form-label">ESR</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="esr" placeholder="Enter ESR value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="wbc_count" class="form-label">WBC Count</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="wbc_count" placeholder="Enter WBC count" required>
+                    </div>
+                </div>                
+                <h5 class="section-title-h6 text-center "><u>Differential WBC Count (DC)</u></h5>
+                <div class="form-section row">
+                    <div class="form-section col-md-4 ">
+                        <label for="neutrophils" class="form-label">Neutrophils</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="neutrophils" placeholder="Enter neutrophils value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="lymphocytes" class="form-label">Lymphocytes</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="lymphocytes" placeholder="Enter lymphocytes value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="monocytes" class="form-label">Monocytes</label>
+                        <input type="text" step="0.1" onkeyup="validateFloat(this)"  class="form-control" id="monocytes" placeholder="Enter monocytes value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="eosinophils" class="form-label">Eosinophils</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="eosinophils" placeholder="Enter eosinophils value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="basophils" class="form-label">Basophils</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="basophils" placeholder="Enter basophils value" required>
+                    </div>
+                </div>
+                <hr class="danger">
+                <div class="form-section row">
+                    <div class="form-section col-md-6 ">
+                        <label for="total_eosinophil" class="form-label">Total Cir. Eosinophil</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="total_eosinophil" placeholder="Enter total eosinophil value" required>
+                    </div>
+                    <div class="form-section col-md-6 ">
+                        <label for="rbc_count" class="form-label">RBC Count</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="rbc_count" placeholder="Enter RBC count" required>
+                    </div>
+                </div>
+                <hr class="danger">
+                <div class="form-section row">
+                    <div class="form-section col-md-4 ">
+                        <label for="hct_pcv" class="form-label">HCT/PCV</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="hct_pcv" placeholder="Enter HCT/PCV value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="mcv" class="form-label">MCV</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="mcv" placeholder="Enter MCV value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="mch" class="form-label">MCH</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="mch" placeholder="Enter MCH value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="mchc" class="form-label">MCHC</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="mchc" placeholder="Enter MCHC value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="rdw_cv" class="form-label">RDW-CV</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="rdw_cv" placeholder="Enter RDW-CV value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="rdw_sd" class="form-label">RDW-SD</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="rdw_sd" placeholder="Enter RDW-SD value" required>
+                    </div>
+                </div>
+                <hr class="danger">
+                <div class="form-section row">
+                    <div class="form-section col-md-4 ">
+                        <label for="platelet_count" class="form-label">Total Platelet Count (PC)</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="platelet_count" placeholder="Enter platelet count" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="mpv" class="form-label">MPV</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="mpv" placeholder="Enter MPV value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="pdw" class="form-label">PDW</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="pdw" placeholder="Enter PDW value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="pct" class="form-label">PCT</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="pct" placeholder="Enter PCT value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="plcr" class="form-label">PLCR</label>
+                        <input type="text" onkeyup="validateFloat(this)"  step="0.1" class="form-control" id="plcr" placeholder="Enter PLCR value" required>
+                    </div>
+                    <div class="form-section col-md-4 ">
+                        <label for="plcc" class="form-label">PLCC</label>
+                        <input type="text" class="form-control" id="plcc" placeholder="Enter PLCC value" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+        <footer class="mt-5 pt-3 border-top text-center text-muted small">
+            Powered by Nayem Baby -<a href="https://viretadev.com" target="_blank" style="text-decoration: none;"><strong class="text-primary">ViretaDev</strong> 
+            </a> - <a style="text-decoration: none;" href="https://viretadev.com" target="_blank">www.viretadev.com</a><br>
+            Empowering your vision, Building Futures.
+        </footer>
+
+    <script>
+
+        // ফর্ম সাবমিট হ্যান্ডলার
+        $('#hematology-form').submit(function(e) {
+            e.preventDefault(); // ফর্মের ডিফল্ট সাবমিট প্রতিরোধ করা
+
+            const patient_idd = $('#patient_idd').val();
+            const patient_name = $('#patient_name').val();
+            const age = $('#age').val();
+            const sex = $('#sex').val();
+            const referred_by = $('#referred_by').val();
+            const specimen = $('#specimen').val();
+            const test_date = $('#test_date').val();
+            const reporting_date = $('#reporting_date').val();
+
+            // অন্যান্য ফর্ম ফিল্ড
+            const hemoglobin = $('#hemoglobin').val();
+            const esr = $('#esr').val();
+            const wbc_count = $('#wbc_count').val();
+            const neutrophils = $('#neutrophils').val();
+            const lymphocytes = $('#lymphocytes').val();
+            const monocytes = $('#monocytes').val();
+            const eosinophils = $('#eosinophils').val();
+            const basophils = $('#basophils').val();
+            const total_eosinophil = $('#total_eosinophil').val();
+            const rbc_count = $('#rbc_count').val();
+            const hct_pcv = $('#hct_pcv').val();
+            const mcv = $('#mcv').val();
+            const mch = $('#mch').val();
+            const mchc = $('#mchc').val();
+            const rdw_cv = $('#rdw_cv').val();
+            const rdw_sd = $('#rdw_sd').val();
+            const platelet_count = $('#platelet_count').val();
+            const mpv = $('#mpv').val();
+            const pdw = $('#pdw').val();
+            const pct = $('#pct').val();
+            const plcr = $('#plcr').val();
+            const plcc = $('#plcc').val();
+            
+            // ডাটা পাঠানো
+            window.electron.saveHematologyReport({
+                patient_idd,
+                patient_name,
+                age,
+                sex,
+                referred_by,
+                specimen,
+                test_date,
+                reporting_date,
+                hemoglobin,
+                esr,
+                wbc_count,
+                neutrophils,
+                lymphocytes,
+                monocytes,
+                eosinophils,
+                basophils,
+                total_eosinophil,
+                rbc_count,
+                hct_pcv,
+                mcv,
+                mch,
+                mchc,
+                rdw_cv,
+                rdw_sd,
+                platelet_count,
+                mpv,
+                pdw,
+                pct,
+                plcr,
+                plcc
+            }).then((result) => { 
+                window.location.href = 'view.html';
+            }).catch((err) => { 
+                alert("Error: " + err);
+            });
+        });
+
+
+
+
+
+
+        $(function() {
+            // Enable datepicker for test date and reporting date
+            $("#test_date, #reporting_date").datepicker({
+                dateFormat: "dd-mm-yy"
+            });
+        });
+
+        // Close datepicker when clicked outside
+        $(document).click(function(event) {
+            if (!$(event.target).closest('#test_date, #reporting_date').length) {
+                $(".ui-datepicker").hide();
+            }
+        });
+    </script>
+        
+    <script>
+        // Set today's date as the default value for the Reporting Date input field
+        $(document).ready(function() {
+            var today = new Date();
+            var day = ("0" + today.getDate()).slice(-2);
+            var month = ("0" + (today.getMonth() + 1)).slice(-2); // Months are zero-based
+            var year = today.getFullYear();
+            
+            var formattedDate = day + "-" + month + "-" + year;
+            
+            $("#reporting_date").val(formattedDate); 
+            $("#test_date").val(formattedDate); 
+        });
+
+        
+        function validateFloat(input) {
+            // Replace any non-numeric characters, allowing only digits and one dot
+            let value = input.value;
+            // Allow only numbers and a single dot
+            value = value.replace(/[^0-9.]/g, ''); 
+            // Ensure there is only one dot
+            if ((value.match(/\./g) || []).length > 1) {
+                value = value.replace(/\./g, '');
+            }
+            input.value = value;  // Set the filtered value back to the input field
+        }
+
+    </script>
+
+
+
+    </body>
+</html>
