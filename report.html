@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Report Details</title>
+            <title> ViretaLabApp || Report Details </title>
+            <link rel="stylesheet" href="fa/css/all.min.css">
+            <link rel="stylesheet" href="bt/css/bootstrap.min.css">
+            <link rel="stylesheet" href="tailwindcss.css">
+            <link rel="stylesheet" href="jqui/jquery-ui.min.css">
+
+            <script src="bt/js/bootstrap.bundle.min.js"></script>
+            <script src="jq3.min.js"></script> 
+            <script src="jqui/jquery-ui.min.js"></script> 
+            <script src="fa/js/all.min.js"></script>
+            <script src="tailwind.js"></script>
+
+        </head>
+        <body>
+            <a class="btn btn-info btn-sm" href="view.html">Back</a>
+            <button onclick="window.print()" class="btn btn-success d-print-none">🖨️ Print</button>
+        <style>
+            /* Custom font for better readability */
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #f8f9fa; /* Light grey background */
+            }
+            /* General card styling for sections */
+            .card {
+                border-radius: 0.75rem; /* Rounded corners for cards */
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            }
+            /* Specific styling for the report header */
+            .report-header {
+                background-color: #ffffff;
+                border-bottom: 2px solid #e2e8f0; /* Light border */
+            }
+            /* Styling for the patient details section */
+            .patient-details {
+                background-color: #ffffff;
+            }
+            /* Styling for the results table */
+            .results-table th, .results-table td {
+                padding: 0.75rem;
+                vertical-align: middle;
+            }
+            .results-table th {
+                background-color: #f1f5f9; /* Light background for table headers */
+                font-weight: 600;
+            }
+            .results-table tbody tr:nth-child(even) {
+                background-color: #f8fafc; /* Alternate row color */
+            }
+            .results-table tbody tr:hover {
+                background-color: #e2e8f0; /* Hover effect for rows */
+            }
+            .highlight-value {
+                font-weight: bold;
+                color: #dc2626; /* Red for high values */
+            }
+            .normal-value {
+                color: black; /* Green for normal values */
+            }
+            .footer-section {
+                background-color: #ffffff;
+                border-top: 2px solid #e2e8f0;
+            }
+
+            /* Print-specific styles for A4 page size */
+            
+            @media print {
+                html, body {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    background: white;
+                    zoom: 95%; 
+                }
+                .container {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 10px !important;
+                    margin: 0 auto !important;
+                    box-shadow: none !important;
+                    border-radius: 0 !important;
+                }
+                .patient-details > div {
+                    display: flex !important;
+                    flex-direction: row !important;
+                    gap: 10px !important;
+                }
+                .patient-details > div > div {
+                    flex: 1 !important;
+                    border-left: 1px solid #ccc !important;
+                    padding-left: 10px !important;
+                }
+                .patient-details > div > div:first-child {
+                    border-left: none !important;
+                    padding-left: 0 !important;
+                }
+                .results-table th,
+                .results-table td {
+                    padding: 0px !important;
+                    font-size: 16px !important;
+                }
+                .reslt_data {
+                    font-weight: bold !important;
+                    font-size: larger !important;
+                }
+                h1, h2, h3 {
+                    font-size: 18px !important;
+                    margin: 2px 0 !important;
+                }
+                p, span {
+                    font-size: 16px !important;
+                    line-height: 1.2 !important;
+                }
+                .d-print-none,
+                .btn,
+                a.btn {
+                    display: none !important;
+                }
+                * {
+                    page-break-before: avoid !important;
+                    page-break-after: avoid !important;
+                    page-break-inside: avoid !important;
+                }
+            }
+
+
+
+
+
+        </style>
+
+        <div class="container mx-auto max-w-4xl bg-white rounded-xl shadow-lg p-6">
+            <!-- Header Section -->
+            <!-- This is for Header Pad -->
+            <div class="report-header p-5 mt-4 mb-6 flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center ">
+                    
+                    <div>
+                        <h1 class="text-3xl font-bold text-blue-700"></h1>
+                        <p class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="text-right text-sm text-gray-700">
+                    <p></p>
+                    <p></p>
+                    <p class="mt-2"></p>
+                    <p class="text-blue-600"></p>
+                </div>
+            </div>
+            <!-- Wrapper div -->
+            <!-- Patient and Sample Details Section -->
+            <div class="patient-details border border-gray-200 rounded-lg p-4 ">
+                <div class="flex flex-col md:flex-row gap-6">
+
+                    <!-- Patient Information -->
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold  patient_namess"></h3>
+                        <p class="text-gray-700 text-sm pt_ages"></p>
+                        <p class="text-gray-700 text-sm pt_sexss"></p>
+                        <p class="text-gray-700 text-sm pt_aut_idd"></p>
+                    </div>
+
+                    <!-- Sample Collected Info -->
+                    <div class="flex-1 border-t md:border-t-0 md:border-l border-gray-300 pl-0 md:pl-4 md:pt-0">
+                        <h2 class="text-lg font-bold ">Sample Collected Info:</h2>
+                        <p class="text-gray-700 text-sm specimen_ss"></p>
+                        <p class="text-gray-700 text-sm text_dates"></p>
+                        <p class="text-gray-700 text-sm reposrting_dates"></p>
+                    </div>
+
+                    <!-- Registration Details -->
+                    <div class="flex-1 border-t md:border-t-0 md:border-l border-gray-300 pl-0 md:pl-4 md:pt-0">
+                        <h2 class="font-bold ">Referred By:</h2>
+                        <p class="text-gray-700 text-sm mt-2 refer_bys"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Complete Blood Count (CBC) with ESR Section -->
+            <div class="card p-6 ">
+                <h2 class="text-2xl font-bold text-center mb-1">HAEMATOLOGY REPORT</h2>
+                <div class="overflow-x-auto">
+                    <table class="table w-full results-table text-sm">
+                        <thead>
+                            <tr>
+                                <th class=" py-2">Test Name</th>
+                                <th class="text-left py-2">Result</th>
+                                <th class="text-left py-2"></th>
+                                <th class="text-left py-2">Reference Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- HEMOGLOBIN -->
+                            <tr>
+                                <td class="font-semibold">Hemoglobin (Hb)</td>
+                                <td class="text-dark-600 font-bold hemoglobin_data reslt_data "></td>
+                                <td>g/dL</td>
+                                <td><span class="normal-value">M: 13.0-18, F: 11.5-16.5 g/dL <br>Child: 10-13 g/dL <br>Infant:(One Year): 8-10 g/dl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold pt-3">ESR (Westergren)</td>
+                                <td class="text-dark-600 font-bold esr_data reslt_data "></td>
+                                <td>mm/1st hr</td>
+                                <td><span class="normal-value">M: 0-10 , F:0-20 mm/1st hr</span></td>
+                            </tr>
+                            <tr class="wbc-counts">
+                                <td class="font-bold pl-4" style="font-size: 20px;">Total WBC Count (TC)</td>
+                                <td class="text-dark-600 font-bold wbc_tc_data reslt_data "></td>
+                                <td>/cumm</td>
+                                <td><span class="normal-value " ><br>Adult: 4,000-11,000 /cumm <br>Children: 5,000-15,000 /cumm <br>Infant(One Year): 6,000-18,000</span></td>
+                            </tr>
+                            
+                            <!-- DIFFERENTIAL WBC COUNT -->
+                            <tr>
+                                <td class="font-semibold pt-3">DIFFERENTIAL WBC COUNT</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">Neutrophils</td>
+                                <td class="text-dark-600 font-bold neutro_data reslt_data "></td>
+                                <td>%</td>
+                                <td><span class="normal-value">Child: 25-66 %, Adult: 40-75 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">Lymphocytes</td>
+                                <td class="text-dark-600 font-bold lympho_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">Child: 52-62 %, Adult: 20-50 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">Eosinophils</td>
+                                <td class="text-dark-600 font-bold eosino_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">Child: 03-07 %, Adult: 02-10 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">Monocytes</td>
+                                <td class="text-dark-600 font-bold monocy_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">Child: 01-03 %, Adult: 01-06 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">Basophils</td>
+                                <td class="text-dark-600 font-bold basophils_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">Adult: 00-01 %</span></td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="font-semibold pt-3">Total Cir. Eosinophil</td>
+                                <td class="text-dark-600 font-bold total_cir_eosinophil reslt_data"></td>
+                                <td>/cumm</td>
+                                <td><span class="normal-value">50-400 /cumm</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold pt-2 " style="font-size: 20px;">Total RBC Count</td>
+                                <td class="text-dark-600 font-bold total_rbc_counts_datas reslt_data"></td>
+                                <td>m/µl</td>
+                                <td><span class="normal-value">M: 4.5-6.5 m/µl, F: 3.8-5.5 m/µl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">HCT/PCV</td>
+                                <td class="text-dark-600 font-bold hct_pcv_m_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">M: 40-54 %, F: 37-47 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">MCV</td>
+                                <td class="text-dark-600 font-bold mcv_s_datas reslt_data"></td>
+                                <td>fl</td>
+                                <td><span class="normal-value">76-94 fl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">MCH</td>
+                                <td class="text-dark-600 font-bold mch_d_datas reslt_data"></td>
+                                <td>pg</td>
+                                <td><span class="normal-value">27-32 pg</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">MCHC</td>
+                                <td class="text-dark-600 font-bold mchc_aa_m_datas reslt_data"></td>
+                                <td>g/dl</td>
+                                <td><span class="normal-value">29-34 g/dl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">RDW-CV</td>
+                                <td class="text-dark-600 font-bold rdw_cv_a_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">10-16 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">RDW-SD</td>
+                                <td class="text-dark-600 font-bold rdw_sd_ff_datas reslt_data"></td>
+                                <td>fl</td>
+                                <td><span class="normal-value">35-56 fl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold pt-3" style="font-size: 20px;">Total Platelet Count(PC)</td>
+                                <td class="text-dark-600 font-bold total_platelet_count_sd_datas reslt_data"></td>
+                                <td>/cumm</td>
+                                <td><span class="normal-value">150,000 - 450,000 /cumm</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">MPV</td>
+                                <td class="text-dark-600 font-bold mpv_qq_datas reslt_data"></td>
+                                <td>fl</td>
+                                <td><span class="normal-value">7.0-11.0 fl</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">PDW</td>
+                                <td class="text-dark-600 font-bold pdw_am_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">10-18 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">PCT</td>
+                                <td class="text-dark-600 font-bold pct_asd_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">0.1-0.2 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">P-LCR</td>
+                                <td class="text-dark-600 font-bold p_lcr_c_datas reslt_data"></td>
+                                <td>%</td>
+                                <td><span class="normal-value">13.0-43.0 %</span></td>
+                            </tr>
+                            <tr>
+                                <td class="pl-4">P-LCC</td>
+                                <td class="text-dark-600 font-bold p_lcc_cc_datas reslt_data"></td>
+                                <td>10^9/L</td>
+                                <td><span class="normal-value">30-90 × 10^9/L</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Footer Section 
+            <div class="footer-section p-6 rounded-lg">
+                <p class="text-sm text-gray-700 mb-2"><strong>Instruments:</strong> Fully automated cell counter</p>
+                <p class="text-sm text-gray-700 mb-4"><strong>Interpretation:</strong> Further confirm for Anemia</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-6">
+                    <div>
+                        <p class="text-sm text-gray-600">Thanks for Reference</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">****End of Report****</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Signature</p>
+                    </div>
+                </div>
+
+            </div>-->
+
+        </div>
+
+
+        <script>
+            const formatter = new Intl.NumberFormat('en-IN');
+            // Fetch the reportId from the URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportId = urlParams.get('reportId');
+
+            if (reportId) {
+
+                // Request the report data using ipcRenderer.invoke
+                window.electron.fetchReportData(reportId)
+                    .then(data => {
+                        // Handle the data when it's returned
+                        if (data) {  
+
+                            $('.patient_namess').html(data.patient_name);
+                            $('.pt_ages').html(`<strong>Age:</strong> ${data.age} Years`);
+                            $('.pt_sexss').html(`<strong>Gender: </strong> ${data.sex} `);
+                            $('.pt_aut_idd').html(`<strong>Patient ID:</strong> ${data.patient_idd}`);
+                            $('.specimen_ss').html(`<strong>Specimen:</strong> ${data.specimen}`);
+                            $('.refer_bys').html(`${data.referred_by}`);
+                            $('.text_dates').html(`<strong>Registered on:</strong> ${data.test_date}`);
+                            $('.reposrting_dates').html(`<strong>Reported on:</strong> ${data.reporting_date}`);
+                            $('.hemoglobin_data').html(data.hemoglobin);
+                            $('.esr_data').html(data.esr);
+                            $('.wbc_tc_data').html(formatter.format(data.wbc_count));
+                            $('.neutro_data').html(data.neutrophils.toString().padStart(2, '0'));
+                            $('.lympho_datas').html(data.lymphocytes.toString().padStart(2, '0'));
+                            $('.eosino_datas').html(data.eosinophils.toString().padStart(2, '0'));
+                            $('.monocy_datas').html(data.monocytes.toString().padStart(2, '0'));
+                            $('.basophils_datas').html(data.basophils.toString().padStart(2, '0'));
+                            $('.total_cir_eosinophil').html(data.total_eosinophil);
+                            $('.total_rbc_counts_datas').html(data.rbc_count);
+                            $('.hct_pcv_m_datas').html(data.hct_pcv);
+                            $('.mcv_s_datas').html(data.mcv);
+                            $('.mch_d_datas').html(data.mch);
+                            $('.mchc_aa_m_datas').html(data.mchc);
+                            $('.rdw_cv_a_datas').html(data.rdw_cv);
+                            $('.rdw_sd_ff_datas').html(data.rdw_sd);
+                            $('.total_platelet_count_sd_datas').html(formatter.format(data.platelet_count));
+                            $('.mpv_qq_datas').html(data.mpv);
+                            $('.pdw_am_datas').html(data.pdw);
+                            $('.pct_asd_datas').html(data.pct);
+                            $('.p_lcr_c_datas').html(data.plcr);
+                            $('.p_lcc_cc_datas').html(data.plcc.toString());
+                        } else {
+                            document.getElementById('reportDetails').innerHTML = '<p>No data found.</p>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching report data:', error);
+                        document.getElementById('reportDetails').innerHTML = '<p>Error fetching data.</p>';
+                    });
+            }
+        </script>
+
+    </body>
+</html>

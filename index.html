@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ViretaLabApp</title>
+        <link rel="stylesheet" href="bt/css/bootstrap.min.css">
+        <link rel="stylesheet" href="tailwindcss.css">
+        <script src="bt/js/bootstrap.bundle.min.js"></script>
+        <script src="jq3.min.js"></script> 
+
+        <style>
+            html, body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background: linear-gradient(45deg, #00c6ff, #0072ff);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;  /* Full screen height */
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 400px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-radius: 12px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .card {
+                border: none;
+                border-radius: 12px;
+            }
+
+            .card-header {
+                background-color: #0072ff;
+                color: white;
+                text-align: center;
+                padding: 1.5rem 0;
+                font-size: 1.25rem;
+            }
+
+            .card-body {
+                padding: 2rem;
+                background-color: #ffffff;
+            }
+
+            .form-label {
+                font-weight: bold;
+            }
+
+            .form-control {
+                border-radius: 10px;
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .btn-primary {
+                background-color: #0072ff;
+                border-color: #0072ff;
+                font-size: 1.1rem;
+                padding: 0.75rem;
+                border-radius: 10px;
+                transition: background-color 0.3s;
+            }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+
+            .card-footer {
+                text-align: center;
+                padding: 1rem 0;
+                background-color: #f8f9fa;
+            }
+
+            .card-footer small {
+                color: #6c757d;
+            }
+        </style>
+        
+    </head>
+    <body>
+
+        <div class="container mt-5 d-flex justify-content-center align-items-center" style="height: 100vh;" >
+            <div class="login-container">
+                <div class="card">
+                    <div class="card-header">
+                        Login to Your Account
+                    </div>
+                    <div class="card-body">
+                        <form id="login-form">
+                            <!-- Username Input -->
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" placeholder="Enter your username" required>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Login</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer">
+                        <footer class="mt-5 pt-3 border-top text-center text-muted small">
+                            Powered by Nayem Baby -<a href="https://viretadev.com" target="_blank" style="text-decoration: none;"><strong class="text-primary">ViretaDev</strong> 
+                            </a> - <a style="text-decoration: none;" href="https://viretadev.com" target="_blank">www.viretadev.com</a><br>
+                            Empowering your vision, Building Futures.
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            $(document).ready(function() {
+                $('#login-form').on('submit', function(e) {
+                    e.preventDefault();
+                    const username = $('#username').val();
+                    const password = $('#password').val();
+
+                    window.electron.login(username, password)
+                        .then(result => {
+                            console.log('Login success:', result);
+                        })
+                        .catch(error => {
+                            console.log('Login error:', error);
+                        });
+                });
+            });
+        </script>
+
+    </body>
+</html>
